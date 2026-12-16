@@ -19,16 +19,15 @@ export const pages = [
     paragraphs: [
       "Still i'm gonna miss your early morning good-morning texts. Of course, the time zone will change now. I might still wake up at 6 for a few days. 😂 I think my mind will need some time to understand that I won't be getting those notifications around 5–6 AM anymore. But honestly, I was happy.",
       "And if you think you were disturbing my sleep, nah! I told you that you could disturb me, didn't I? If this is what you call disturbing, I'd happily let you disturb me. I'll make up for all the lost sleep anyway. 😂❤️",
-      `And ha, I'm sorry. It's my fault that I couldn't meet you this time. I should have asked you earlier. 
-      Maybe you felt like you were the one asking about meeting every time, and you might have misunderstood that I wasn't interested. But that's not true at all. I had already told you my personal reasons for wanting to visit the temple first, and I didn't want to change that. I was actually excited and patiently waiting for you to tell me when you'd be free.
-      I know you were tired too and had other plans, and I understand that. So, I'll wait for the next time. I don't know what will happen until then, but still...
-      I know I keep saying, "I can't wait anymore" about so many things, but honestly, I don't think I have any other option in life except to wait. I'm just a little tired of waiting. Things don't seem to come easily to me🖤.
-      So, let's leave it to time and see when we get to meet. If it happens, it happens. If not, maybe it just wasn't meant to happen. That's all. But I do think we'll meet someday. 🤞`
-
-`But it's okay. ❤️`,
+      "And ha, I'm sorry. It's my fault that I couldn't meet you this time. I should have asked you earlier.",
+      "Maybe you felt like you were the one asking about meeting every time, and you might have misunderstood that I wasn't interested. But that's not true at all. I had already told you my personal reasons for wanting to visit the temple first, and I didn't want to change that. I was actually excited and patiently waiting for you to tell me when you'd be free.",
+      "I know you were tired too and had other plans, and I understand that. So, I'll wait for the next time. I don't know what will happen until then, but still...",
+      `I know I keep saying, "I can't wait anymore" about so many things, but honestly, I don't think I have any other option in life except to wait. I'm just a little tired of waiting. Things don't seem to come easily to me🖤.`,
+      "So, let's leave it to time and see when we get to meet. If it happens, it happens. If not, maybe it just wasn't meant to happen. That's all. But I do think we'll meet someday. 🤞",
+      "But it's okay. ❤️",
       'Have a safe journey!',
     ],
-   signature: 'Sushravya', // e.g. 'Yours, Name' (leave '' to show a blank signature line)
+    signature: 'Sushravya', // e.g. 'Yours, Name' (leave '' to show a blank signature line)
   },
 ]
 
