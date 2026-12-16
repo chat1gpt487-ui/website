@@ -10,14 +10,14 @@ export const pages = [
   {
     greeting: 'Achaaa Sir ji,',
     paragraphs: [
-      "See you again! Ha, I know it's not really a goodbye, just a see you later. 😅",
-      '"Namma ooru" will miss you! ❤️',
+      "See you again! Ha, I know it's not a goodbye, just a see you later. 😅",
+      '"Nim ooru...🤔 alla Namma ooru" will miss you! 😅',
     ],
   },
   {
     greeting: 'Achaaa Sir ji,',
     paragraphs: [
-      "I'm gonna miss your early morning good-morning texts. Of course, the time zone will change now. I might still wake up at 6 for a few days. 😂 I think my mind will need some time to understand that I won't be getting those notifications around 5–6 AM anymore. But honestly, I was happy.",
+      "Still i'm gonna miss your early morning good-morning texts. Of course, the time zone will change now. I might still wake up at 6 for a few days. 😂 I think my mind will need some time to understand that I won't be getting those notifications around 5–6 AM anymore. But honestly, I was happy.",
       "And if you think you were disturbing my sleep, nah! I told you that you could disturb me, didn't I? If this is what you call disturbing, I'd happily let you disturb me. I'll make up for all the lost sleep anyway. 😂❤️",
       `And ha, I'm sorry. It's my fault that I couldn't meet you this time. I should have asked you earlier. 
       Maybe you felt like you were the one asking about meeting every time, and you might have misunderstood that I wasn't interested. But that's not true at all. I had already told you my personal reasons for wanting to visit the temple first, and I didn't want to change that. I was actually excited and patiently waiting for you to tell me when you'd be free.
