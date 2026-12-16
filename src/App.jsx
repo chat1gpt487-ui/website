@@ -181,77 +181,78 @@ export default function App() {
 
             {step === LAST && ( 
           
-            {/* NEW PERSONAL LETTER PAGE */}
-            {step === pages.length + 1 && (
-              <>
-                <Sheet
-                  page={{
-                    greeting: afterDrawingsPage.title,
-                    paragraphs: afterDrawingsPage.paragraphs,
-                    signature: ''
-                  }}
-                  index={pages.length}
-                  last={false}
-                />
+{/* NEW PERSONAL LETTER PAGE */}
+{step === pages.length + 1 && (
+  <>
+    <Sheet
+      page={{
+        greeting: afterDrawingsPage.title,
+        paragraphs: afterDrawingsPage.paragraphs,
+        signature: ''
+      }}
+      index={pages.length}
+      last={false}
+    />
 
-                <div className="letter-closing">
-                  <p className="hand">{afterDrawingsPage.closing}</p>
-                  <p className="hand">{afterDrawingsPage.signature}</p>
-                </div>
+    <div className="letter-closing">
+      <p className="hand">{afterDrawingsPage.closing}</p>
+      <p className="hand">{afterDrawingsPage.signature}</p>
+    </div>
 
-                <Nav
-                  onBack={() => go(step - 1)}
-                  onNext={() => go(step + 1)}
-                  nextLabel="One last page"
-                />
-              </>
-            )}
+    <Nav
+      onBack={() => go(step - 1)}
+      onNext={() => go(step + 1)}
+      nextLabel="One last page"
+    />
+  </>
+)}
 
-            {/* EXISTING FINAL PAGE */}
-            {step === LAST && (
-              <footer className="ending solo">
-                <Star className="s4" /><Star className="s5" />
+{/* EXISTING FINAL PAGE */}
+{step === LAST && (
+  <footer className="ending solo">
+    <Star className="s4" /><Star className="s5" />
 
-                {stickers.length > 0 && (
-                  <div className="stickers">
-                    {stickers.map((s) => (
-                      <img
-                        key={s.file}
-                        src={`${import.meta.env.BASE_URL}stickers/${s.file}`}
-                        alt=""
-                        loading="lazy"
-                        style={{ '--tilt': `${s.tilt}deg` }}
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
+    {stickers.length > 0 && (
+      <div className="stickers">
+        {stickers.map((s) => (
+          <img
+            key={s.file}
+            src={`${import.meta.env.BASE_URL}stickers/${s.file}`}
+            alt=""
+            loading="lazy"
+            style={{ '--tilt': `${s.tilt}deg` }}
+            onError={(e) => {
+              e.currentTarget.style.display = 'none'
+            }}
+          />
+        ))}
+      </div>
+    )}
 
-                <p className="hand">{ending.text}</p>
+    <p className="hand">{ending.text}</p>
 
-                <svg
-                  className="mini-env"
-                  viewBox="0 0 60 42"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.3"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="3" width="56" height="36" rx="2" />
-                  <path d="M2 5 L30 24 L58 5" />
-                  <path d="M2 38 L22 21 M58 38 L38 21" />
-                </svg>
+    <svg
+      className="mini-env"
+      viewBox="0 0 60 42"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinejoin="round"
+    >
+      <rect x="2" y="3" width="56" height="36" rx="2" />
+      <path d="M2 5 L30 24 L58 5" />
+      <path d="M2 38 L22 21 M58 38 L38 21" />
+    </svg>
 
-                <Nav
-                  onBack={() => go(step - 1)}
-                  onNext={() => go(0)}
-                  nextLabel="Read again"
-                />
-              </footer>
-            )}
+    <Nav
+      onBack={() => go(step - 1)}
+      onNext={() => go(0)}
+      nextLabel="Read again"
+    />
+  </footer>
+)}
+            
             
           </div>
         </main>
