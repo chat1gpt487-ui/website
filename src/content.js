@@ -50,7 +50,7 @@ export const ending = {
 
 export const stickers = [
   { file: 'sticker-1.webp', tilt: -8 },
-  { file: 'sticker-2.webp', tilt: 5 },
   { file: 'sticker-3.webp', tilt: -4 },
+  { file: 'sticker-2.webp', tilt: 5 },
   { file: 'sticker-4.webp', tilt: 7 },
 ]
