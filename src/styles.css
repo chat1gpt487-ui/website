@@ -20,7 +20,7 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 img, svg { max-width: 100%; }
-.signature .hand { font-size: 2.6rem; color: var(--brown); }
+.hand { font-family: var(--hand); font-weight: 500; }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 
@@ -100,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .sprig { color: var(--rose); opacity: .75; }
 .sprig-corner { position: absolute; right: clamp(8px, 4vw, 34px); top: -22px; width: clamp(44px, 10vw, 64px); transform: rotate(14deg); }
 .signature { margin-top: 2.2em; display: flex; flex-direction: column; align-items: flex-end; }
-.signature .hand { font-size: 2rem; color: var(--brown); }
+.signature .hand { font-size: 2.6rem; color: var(--brown); }
 .sign-line { width: min(60%, 220px); border-bottom: 1.5px solid var(--rose); margin-top: 6px; }
 
 /* ===== 3. Scrapbook ===== */
