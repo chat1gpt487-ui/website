@@ -183,6 +183,14 @@ export default function App() {
             {step === LAST && (
               <footer className="ending solo">
                 <Star className="s4" /><Star className="s5" />
+                {stickers.length > 0 && (
+  <div className="stickers">
+    {stickers.map((s) => (
+      <img key={s.file} src={`${import.meta.env.BASE_URL}stickers/${s.file}`} alt="" loading="lazy"
+        style={{ '--tilt': `${s.tilt}deg` }} onError={(e) => { e.currentTarget.style.display = 'none' }} />
+    ))}
+  </div>
+)}
                 <p className="hand">{ending.text}</p>
                 <svg className="mini-env" viewBox="0 0 60 42" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
                   <rect x="2" y="3" width="56" height="36" rx="2" />
