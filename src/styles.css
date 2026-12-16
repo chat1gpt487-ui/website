@@ -178,3 +178,16 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; translate: 0 0; }
 }
+
+.letter-closing {
+  text-align: center;
+  padding: 10px 20px 30px;
+  color: var(--brown);
+}
+
+.letter-closing .hand {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.6;
+  margin: 12px 0;
+  white-space: pre-line;
+}
