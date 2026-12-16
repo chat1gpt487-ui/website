@@ -45,7 +45,7 @@ export const drawings = [
 ]
 
 export const ending = {
-  text: 'Until we meet again... ✨',
+  text: 'See you whenever our schedules finally agree. 😂',
 }
 
 export const stickers = [
