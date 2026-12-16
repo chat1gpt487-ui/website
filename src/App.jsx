@@ -121,9 +121,24 @@ function Lightbox({ item, onClose }) {
 }
 
 /* ---------- app ---------- */
+const NEXT = ['Next page', 'Next page', 'Next']
+
+function Nav({ onBack, onNext, nextLabel, children }) {
+  return (
+    <div className="nav">
+      {onBack && <button className="btn ghost" onClick={onBack}>Back</button>}
+      {onNext && <button className="btn" onClick={onNext}>{nextLabel}</button>}
+      {children}
+    </div>
+  )
+}
+
 export default function App() {
   const [stage, setStage] = useState('closed') // closed → opening → leaving → done
+  const [step, setStep] = useState(0)          // 0 = page 1, 1 = page 2, 2 = drawings, 3 = ending
+  const [turning, setTurning] = useState(false)
   const [zoom, setZoom] = useState(null)
+  const LAST = pages.length + 1
 
   const open = () => {
     setStage('opening')
@@ -131,31 +146,51 @@ export default function App() {
     setTimeout(() => setStage('leaving'), reduce ? 100 : 2300)
     setTimeout(() => { setStage('done'); window.scrollTo(0, 0) }, reduce ? 200 : 3100)
   }
+  const go = (to) => {
+    setTurning(true)
+    setTimeout(() => { setStep(to); setTurning(false); window.scrollTo(0, 0) }, 450)
+  }
 
   return (
     <>
       {stage !== 'done' && <Envelope stage={stage} onOpen={open} />}
       {stage === 'done' && (
         <main className="letter">
-          {pages.map((p, i) => <Sheet key={i} page={p} index={i} last={i === pages.length - 1} />)}
+          <div key={step} className={`page ${turning ? 'turning' : ''}`}>
+            {step < pages.length && (
+              <>
+                <Sheet page={pages[step]} index={step} last={step === pages.length - 1} />
+                <Nav onBack={step > 0 ? () => go(step - 1) : null} onNext={() => go(step + 1)} nextLabel={NEXT[step]} />
+              </>
+            )}
 
-          <Reveal as="section" className="scrapbook">
-            <h2 className="hand greeting">{drawingsPage.title}</h2>
-            <p>{drawingsPage.text}</p>
-            <div className="photos">
-              {drawings.map((d, i) => <Photo key={d.file} d={d} i={i} onOpen={setZoom} />)}
-            </div>
-            <span className="hand scribble s-a">tap to look closer ↑</span>
-            <Star className="s4" /><Star className="s5" />
-          </Reveal>
+            {step === pages.length && (
+              <>
+                <section className="scrapbook">
+                  <h2 className="hand greeting">{drawingsPage.title}</h2>
+                  <p>{drawingsPage.text}</p>
+                  <div className="photos">
+                    {drawings.map((d, i) => <Photo key={d.file} d={d} i={i} onOpen={setZoom} />)}
+                  </div>
+                  <span className="hand scribble s-a">tap to look closer ↑</span>
+                  <Star className="s4" /><Star className="s5" />
+                </section>
+                <Nav onBack={() => go(step - 1)} onNext={() => go(step + 1)} nextLabel={NEXT[step]} />
+              </>
+            )}
 
-          <Reveal as="footer" className="ending">
-            <p className="hand">{ending.text}</p>
-            <svg className="mini-env" viewBox="0 0 60 42" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
-              <rect x="2" y="3" width="56" height="36" rx="2" />
-              <path d="M2 5 L30 24 L58 5" /><path d="M2 38 L22 21 M58 38 L38 21" />
-            </svg>
-          </Reveal>
+            {step === LAST && (
+              <footer className="ending solo">
+                <Star className="s4" /><Star className="s5" />
+                <p className="hand">{ending.text}</p>
+                <svg className="mini-env" viewBox="0 0 60 42" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+                  <rect x="2" y="3" width="56" height="36" rx="2" />
+                  <path d="M2 5 L30 24 L58 5" /><path d="M2 38 L22 21 M58 38 L38 21" />
+                </svg>
+                <Nav onBack={() => go(step - 1)} onNext={() => go(0)} nextLabel="Read again" />
+              </footer>
+            )}
+          </div>
         </main>
       )}
       {zoom && <Lightbox item={zoom} onClose={() => setZoom(null)} />}
