@@ -20,7 +20,7 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 img, svg { max-width: 100%; }
-.hand { font-family: var(--hand); font-weight: 500; }
+.signature .hand { font-size: 2.6rem; color: var(--brown); }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 
