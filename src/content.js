@@ -17,9 +17,15 @@ export const pages = [
   {
     greeting: 'Achaaa Sir ji,',
     paragraphs: [
-      "I'm gonna miss your early morning good-morning texts. Of course, the time zone will change now. I might still wake up at 6 for a few days. 😂 I think my mind will need some time to understand that I won't be getting those notifications around 5–6 AM anymore. But honestly, I was happy, you know?",
-      "And if you think you were disturbing my sleep, nah! I told you that you could disturb me, didn't I? If this is what you call disturbing, I'd happily let you disturb me. 😂❤️",
-      `And ha, I'm sorry. It's my fault that I couldn't meet you this time, so I'll wait for the next time. I don't know what will happen until then, but still… I know I'll say "I can't wait anymore" about many things, but honestly, I don't really have any other option in life than to wait. I'm just a little tired, that's all. But it's okay. ❤️`,
+      "I'm gonna miss your early morning good-morning texts. Of course, the time zone will change now. I might still wake up at 6 for a few days. 😂 I think my mind will need some time to understand that I won't be getting those notifications around 5–6 AM anymore. But honestly, I was happy.",
+      "And if you think you were disturbing my sleep, nah! I told you that you could disturb me, didn't I? If this is what you call disturbing, I'd happily let you disturb me. I'll make up for all the lost sleep anyway. 😂❤️",
+      `And ha, I'm sorry. It's my fault that I couldn't meet you this time. I should have asked you earlier. 
+      Maybe you felt like you were the one asking about meeting every time, and you might have misunderstood that I wasn't interested. But that's not true at all. I had already told you my personal reasons for wanting to visit the temple first, and I didn't want to change that. I was actually excited and patiently waiting for you to tell me when you'd be free.
+      I know you were tired too and had other plans, and I understand that. So, I'll wait for the next time. I don't know what will happen until then, but still...
+      I know I keep saying, "I can't wait anymore" about so many things, but honestly, I don't think I have any other option in life except to wait. I'm just a little tired of waiting. Things don't seem to come easily to me🖤.
+      So, let's leave it to time and see when we get to meet. If it happens, it happens. If not, maybe it just wasn't meant to happen. That's all. But I do think we'll meet someday. 🤞`
+
+`But it's okay. ❤️`,
       'Have a safe journey!',
     ],
    signature: 'Sushravya', // e.g. 'Yours, Name' (leave '' to show a blank signature line)
@@ -27,16 +33,16 @@ export const pages = [
 ]
 
 export const drawingsPage = {
-  title: 'A few drawings',
-  text: "And ha, I have a few drawings for you too. I was hoping to give them to you in person, but well… if I get a chance next time, I'll give them to you. After all, they're not mine to keep. 😊❤️",
+  title: 'And these drawings…',
+  text: "I was hoping to give them to you in person, but well… if I get a chance next time, I'll give them to you. For now, here's the digital version. After all, they're not mine to keep. 😊❤️",
 }
 
 // 🖼️ Put your images in /public/drawings/ and list them here.
 // If a file is missing, a soft placeholder sketch is shown instead.
 export const drawings = [
-  { file: 'drawing-1.jpg', caption: 'the first one', tilt: -2.5, tape: 'top' },
-  { file: 'drawing-2.jpg', caption: 'drawn at 2 am', tilt: 2, tape: 'corners' },
-  { file: 'drawing-3.jpg', caption: 'for you', tilt: -1.2, tape: 'corners' },
+  { file: 'drawing-1.jpg', caption: 'A little bit of everything..', tilt: -2.5, tape: 'top' },
+  { file: 'drawing-2.jpg', caption: 'When imagination takes over..', tilt: 2, tape: 'corners' },
+  { file: 'drawing-3.jpg', caption: 'From my thoughts..', tilt: -1.2, tape: 'corners' },
 ]
 
 export const ending = {
