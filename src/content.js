@@ -46,7 +46,7 @@ export const afterDrawingsPage = {
 
     "I'm not really trying to change this part of me. I'll just try to hold on to this version of myself for as long as I can. Maybe that's just one of the things that makes me who I am. ❤️",
 
-    "Oh, and maybe this is a little off-topic… sorry, sorry! 😅 Anyway, what do I say now? 🤔 Neeve heli, yenu samachara? What's going on in your little world? 😅",
+    "Oh, and maybe this is a little off-topic… sorry, sorry! 😅 Anyway, what do I say now? 🤔 Neeve heli, yen samachara? What's going on in your little world? 😅",
 
     "Well, I think I'll stop here for now. Let's continue the rest of our conversations on WhatsApp."
   ],
