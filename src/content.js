@@ -36,6 +36,25 @@ export const drawingsPage = {
   text: "I was hoping to give them to you in person, but well… if I get a chance next time, I'll give them to you. For now, here's the digital version. After all, they're not mine to keep. 😊❤️",
 }
 
+
+export const afterDrawingsPage = {
+  //title: 'A little glimpse into my world…',
+  paragraphs: [
+    "Maybe I'm doing a little too much, but I wanted to. Still, I don't want to overthink it. Ha! I always tell myself to think less, but somehow I end up overthinking anyway. 😜",
+
+    "Things do matter to me, and they hurt me more than I'd like them to, but that's just how I am. I guess I've chosen to be this way, even though I know it's not always easy.",
+
+    "I'm not really trying to change this part of me. I'll just try to hold on to this version of myself for as long as I can. Maybe that's just one of the things that makes me who I am. ❤️",
+
+    "Oh, and maybe this is a little off-topic… sorry, sorry! 😅 Anyway, what do I say now? 🤔 Neeve heli, yenu samachara? What's going on in your little world? 😅",
+
+    "Well, I think I'll stop here for now. Let's continue the rest of our conversations on WhatsApp."
+  ],
+  closing: "To be continued… because I always have more to say. 😜",
+  signature: "Until the next little note…\nSigning off, Me. ❤️"
+}
+
+
 // 🖼️ Put your images in /public/drawings/ and list them here.
 // If a file is missing, a soft placeholder sketch is shown instead.
 export const drawings = [
