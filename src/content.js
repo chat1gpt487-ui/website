@@ -48,3 +48,9 @@ export const drawings = [
 export const ending = {
   text: 'Until we meet again... ✨',
 }
+
+export const stickers = [
+  { file: 'sticker-1.webp', tilt: -8 },
+  { file: 'sticker-2.webp', tilt: 5 },
+  { file: 'sticker-3.webp', tilt: -3 },
+]
