@@ -22,7 +22,7 @@ export const pages = [
       `And ha, I'm sorry. It's my fault that I couldn't meet you this time, so I'll wait for the next time. I don't know what will happen until then, but still… I know I'll say "I can't wait anymore" about many things, but honestly, I don't really have any other option in life than to wait. I'm just a little tired, that's all. But it's okay. ❤️`,
       'Have a safe journey!',
     ],
-    signature: '', // e.g. 'Yours, Name' (leave '' to show a blank signature line)
+   signature: 'Sushravya', // e.g. 'Yours, Name' (leave '' to show a blank signature line)
   },
 ]
 
@@ -37,9 +37,8 @@ export const drawings = [
   { file: 'drawing-1.jpg', caption: 'the first one', tilt: -2.5, tape: 'top' },
   { file: 'drawing-2.jpg', caption: 'drawn at 2 am', tilt: 2, tape: 'corners' },
   { file: 'drawing-3.jpg', caption: 'for you', tilt: -1.2, tape: 'corners' },
-  { file: 'drawing-4.jpg', caption: 'not mine to keep', tilt: 2.8, tape: 'top' },
 ]
 
 export const ending = {
-  text: 'Until we meet again...',
+  text: 'Until we meet again... ✨',
 }
