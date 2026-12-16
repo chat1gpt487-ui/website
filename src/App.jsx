@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { intro, pages, drawingsPage, drawings, ending } from './content'
 
+
 /* ---------- small decorative pieces ---------- */
 const Sprig = ({ className = '' }) => (
   <svg className={`sprig ${className}`} viewBox="0 0 80 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
