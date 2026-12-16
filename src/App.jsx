@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { intro, pages, drawingsPage, drawings, ending } from './content'
 import { intro, pages, drawingsPage, drawings, ending, stickers } from './content'
 
 /* ---------- small decorative pieces ---------- */
