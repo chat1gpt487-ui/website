@@ -191,7 +191,7 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
     if (penRef.current) penRef.current.style.opacity = 0
     if (!cache.current) {
       const [img, mimg] = imgs.current || await Promise.all([load(src), load(maskSrc)])
-      await new Promise((r) => setTimeout(r, 250)) // let "Sharpening the pencil…" appear first
+      await new Promise((r) => setTimeout(r, 350)) // let "Sharpening the pencil…" appear first
       if (token !== run.current) return
       const A = prepare(img, mimg)
       cache.current = { A, strokes: buildStrokes(A) }
@@ -259,7 +259,7 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
             <button className="btn" disabled={!ready} onClick={play}>{startLabel}</button>
           </div>
         )}
-        {status === 'loading' && <p className="hand pmsg">Sharpening the pencil…</p>}
+        {status === 'loading' && <p className="hand pmsg">Sharpening the pencil wait…😅</p>}
       </div>
 
       <div className={`pname ${status === 'done' ? 'on' : ''}`} aria-live="polite">
