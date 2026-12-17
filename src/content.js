@@ -70,6 +70,11 @@ export const portraitPage = {
     "Remember I said I couldn't draw you? Well 😅",
     "So, here's a little something I made for you.❤️",
   ],
+
+  paragraphs: [
+    "I said I couldn't draw you, and I wasn't lying! 😂",
+    "But I could still make something for you this way. 😅❤️",
+  ],
   //name: 'ARJUN',
   //seconds: 30, // how long the drawing takes (smaller = faster)
 }
