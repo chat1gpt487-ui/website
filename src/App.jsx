@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { intro, pages, drawingsPage, drawings, afterDrawingsPage, ending, stickers } from './content'
+import { intro, pages, drawingsPage, drawings, portraitPage, afterDrawingsPage, ending, stickers } from './content'
+import PencilPortrait from './PencilPortrait.jsx'
 
 /* ---------- small decorative pieces ---------- */
 const Star = ({ className = '' }) => (
@@ -82,7 +83,7 @@ function Sheet({ page, index, last, children }) {
     <Reveal as="article" className={`sheet v${index === 0 ? 0 : 1}`} delay={80}>
       <div className="paper" />
       <div className="dried-wrap" aria-hidden="true"><DriedFlower /><span className="tape" /></div>
-      <div className="content">
+      <div className={`content${page.greeting ? '' : ' notitle'}`}>
         {page.greeting && (
           <>
             <h2 className="hand greeting">{page.greeting}</h2>
@@ -167,7 +168,7 @@ export default function App() {
   const [step, setStep] = useState(0)          // 0 = page 1, 1 = page 2, 2 = drawings, 3 = reply, 4 = ending
   const [turning, setTurning] = useState(false)
   const [zoom, setZoom] = useState(null)
-  const LAST = pages.length + 2
+  const LAST = pages.length + 3
 
   const open = () => {
     setStage('opening')
@@ -214,8 +215,27 @@ export default function App() {
               </>
             )}
 
-            {/* PERSONAL LETTER PAGE AFTER THE DRAWINGS */}
+            {/* PENCIL PORTRAIT PAGE */}
             {step === pages.length + 1 && (
+              <>
+                <Sheet page={{ paragraphs: portraitPage.paragraphs }} index={pages.length}>
+                  <PencilPortrait
+                    src={`${import.meta.env.BASE_URL}portrait/portrait.jpg`}
+                    maskSrc={`${import.meta.env.BASE_URL}portrait/portrait-mask.png`}
+                    seconds={portraitPage.seconds}
+                    name={portraitPage.name}
+                  />
+                </Sheet>
+                <Nav
+                  onBack={() => go(step - 1)}
+                  onNext={() => go(step + 1)}
+                  nextLabel="Next"
+                />
+              </>
+            )}
+
+            {/* PERSONAL LETTER PAGE AFTER THE PORTRAIT */}
+            {step === pages.length + 2 && (
               <>
                 <Sheet
                   page={{
