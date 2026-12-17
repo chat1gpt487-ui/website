@@ -71,7 +71,9 @@ export const portraitPage = {
     "So, here's a little something I made for you.❤️",
   ],
 
-  name: "I said I couldn't draw you, and I wasn't lying! 😂 But I could still make something for you this way. 😅❤️",
+   // Shown as normal text (not as the name/title label)
+  caption: "I said I couldn't draw you, and I wasn't lying! 😂 But I could still make something for you this way. 😅❤️",
+  captionAt: 0.9, // show when drawing is 90% done (use 1 for the exact end)
   seconds: 30,
   //name: 'ARJUN',
   //seconds: 30, // how long the drawing takes (smaller = faster)
