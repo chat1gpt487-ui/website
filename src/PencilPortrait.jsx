@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 /* =====================================================================
    Pencil portrait: turns a photo into a sketch that is drawn stroke by
    stroke on a canvas (engine ported from pencil-portrait.html).
-   Props: src (photo), maskSrc (background mask), seconds (how long it
-   takes), name (written under the drawing when it finishes).
+   Props: src (photo), maskSrc (background mask), name (text shown under
+   the drawing as a normal paragraph), textAt (0-1, how far along the
+   drawing is when the text fades in; 1 = at the very end).
    ===================================================================== */
 
 const S = 2 // canvas is drawn at 2x for crisp lines
@@ -172,7 +173,7 @@ function buildStrokes(A) {
 }
 
 /* ---------- the React component ---------- */
-export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious??', startLabel = 'Take a look!' }) {
+export default function PencilPortrait({ src, maskSrc, name = '', textAt = 0.9, ask = 'Curious??', startLabel = 'Take a look!' }) {
   const cvRef = useRef(null)
   const penRef = useRef(null)
   const run = useRef(0)
@@ -183,11 +184,13 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
   const [ready, setReady] = useState(false)
   const [speed, setSpeed] = useState(DEFAULT_SPEED)
   const [status, setStatus] = useState('idle') // idle (waiting for a tap) | loading | drawing | done
+  const [showText, setShowText] = useState(false) // the caption under the drawing
 
   const play = async () => {
     const token = ++run.current
     skipRef.current = false // always draw it stroke by stroke, even if the device says 'reduce animations'
     setStatus('loading')
+    setShowText(false)
     if (penRef.current) penRef.current.style.opacity = 0
     if (!cache.current) {
       const [img, mimg] = imgs.current || await Promise.all([load(src), load(maskSrc)])
@@ -208,23 +211,29 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
     const duration = SECONDS[speedRef.current] * 1000 // ms for the whole drawing
     setStatus('drawing')
     const k = () => cv.clientWidth / W
-    let si = 0, pi = 1, budget = 0, last = performance.now()
+    let si = 0, pi = 1, budget = 0, last = performance.now(), drawn = 0, shown = false
     function frame(now) {
       if (token !== run.current) return
       const dt = Math.min(100, Math.max(0, now - last)); last = now // time-based, so speed is right on any screen
       budget += skipRef.current ? Infinity : total * dt / duration
       while (budget > 0 && si < strokes.length) {
-        const sk = strokes[si], p = sk.pts; if (pi === 1) budget -= OH
+        const sk = strokes[si], p = sk.pts
+        if (pi === 1) { budget -= OH; drawn += OH }
         ctx.strokeStyle = `rgba(38,38,46,${sk.a})`; ctx.lineWidth = sk.w
         ctx.beginPath(); ctx.moveTo(p[pi - 1][0], p[pi - 1][1])
-        while (pi < p.length && budget > 0) { const a = p[pi], b = p[pi - 1]; ctx.lineTo(a[0], a[1]); budget -= Math.hypot(a[0] - b[0], a[1] - b[1]); pi++ }
+        while (pi < p.length && budget > 0) {
+          const a = p[pi], b = p[pi - 1], l = Math.hypot(a[0] - b[0], a[1] - b[1])
+          ctx.lineTo(a[0], a[1]); budget -= l; drawn += l; pi++
+        }
         ctx.stroke()
         const t = p[pi - 1]
         if (pen) { pen.style.left = (cv.offsetLeft + t[0] * k() - 6) + 'px'; pen.style.top = (cv.offsetTop + t[1] * k() - 90) + 'px'; pen.style.opacity = 1 }
         if (pi >= p.length) { si++; pi = 1 }
       }
+      // fade the text in once the drawing is nearly done
+      if (!shown && drawn / total >= textAt) { shown = true; setShowText(true) }
       if (si < strokes.length) requestAnimationFrame(frame)
-      else { if (pen) pen.style.opacity = 0; setStatus('done') }
+      else { if (pen) pen.style.opacity = 0; setShowText(true); setStatus('done') }
     }
     requestAnimationFrame(frame)
   }
@@ -246,7 +255,7 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
   return (
     <div className="portrait">
       <div className="pframe">
-        <canvas ref={cvRef} className="pcanvas" aria-label={name ? `Pencil portrait of ${name}` : 'Pencil portrait'} />
+        <canvas ref={cvRef} className="pcanvas" aria-label="Pencil portrait" />
         <svg ref={penRef} className="pen" viewBox="0 0 12 90" aria-hidden="true">
           <polygon points="6,90 3,76 9,76" fill="#333" /><polygon points="3,76 9,76 9,70 3,70" fill="#e2b98a" />
           <rect x="1" y="12" width="10" height="58" rx="2" fill="#f2b705" />
@@ -262,9 +271,7 @@ export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious
         {status === 'loading' && <p className="hand pmsg">Sharpening the pencil wait…😅</p>}
       </div>
 
-      <div className={`pname ${status === 'done' ? 'on' : ''}`} aria-live="polite">
-        {status === 'done' && name.split('').map((ch, i) => <span key={i} style={{ '--d': `${i * 170}ms` }}>{ch}</span>)}
-      </div>
+      <p className={`pcaption ${showText ? 'on' : ''}`} aria-live="polite">{name}</p>
 
       <div className="pbtns">
         <span className="plabel">Speed</span>
