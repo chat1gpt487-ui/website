@@ -215,7 +215,9 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .pname { min-height: 1.3em; font-family: var(--hand); font-weight: 600; font-size: clamp(2.8rem, 12vw, 4.6rem); letter-spacing: .2em; color: #34343c; padding-left: .2em; line-height: 1.2; }
 .pname span { display: inline-block; opacity: 0; animation: letterIn .7s ease var(--d) forwards; }
 @keyframes letterIn { from { opacity: 0; transform: translateY(10px) rotate(-4deg); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
-.pbtns { min-height: 52px; display: flex; justify-content: center; }
+.pbtns { min-height: 52px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; }
+.plabel { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); opacity: .7; margin-right: 2px; }
+.btn.ghost.on, .btn.ghost.on:hover:not(:disabled) { background: var(--brown); color: var(--ivory); box-shadow: none; }
 .btn.small { padding: 8px 22px; min-height: 42px; font-size: 1.35rem; }
 
 /* ===== Larger screens ===== */
@@ -226,4 +228,5 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; translate: 0 0; }
+  .pname span { opacity: 1; }
 }
