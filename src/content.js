@@ -65,11 +65,11 @@ export const drawings = [
 
 export const portraitPage = {
   paragraphs: [
-    "Oh, remember I said I couldn't draw you? Well, I couldn't just leave it at that, could I? 😅",
+    "Oh, remember I said I couldn't draw you? Well 😅",
     "So, here's a little something I made for you instead. ❤️",
   ],
-  name: 'ARJUN',
-  seconds: 30, // how long the drawing takes (smaller = faster)
+  //name: 'ARJUN',
+  //seconds: 30, // how long the drawing takes (smaller = faster)
 }
 export const ending = {
   text: 'Until next time! 👋😊',
