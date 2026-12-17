@@ -65,8 +65,8 @@ export const drawings = [
 
 export const portraitPage = {
   paragraphs: [
-    "Oh, remember I said I couldn't draw you? Well 😅",
-    "So, here's a little something I made for you instead. ❤️",
+    "Remember I said I couldn't draw you? Well 😅",
+    "So, here's a little something I made for you.❤️",
   ],
   //name: 'ARJUN',
   //seconds: 30, // how long the drawing takes (smaller = faster)
