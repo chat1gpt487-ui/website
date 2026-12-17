@@ -72,7 +72,7 @@ export const portraitPage = {
   ],
 
    // Shown as normal text (not as the name/title label)
-   name: "I said I couldn't draw you, and I wasn't lying! 😂 But I could still make something for you this way. 😅❤️",
+   name: "I said I couldn't draw you, and I wasn't lying! 😂 But I could still make something this way. 😅❤️",
   textAt: 0.9, // show when drawing is 90% done (use 1 for the exact end)
   seconds: 30,
   //name: 'ARJUN',
