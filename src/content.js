@@ -42,6 +42,8 @@ export const afterDrawingsPage = {
   paragraphs: [
     "Maybe I'm doing a little too much, but I wanted to. Still, I don't want to overthink it. Ha! I always tell myself to think less, but somehow I end up overthinking anyway. 😜",
 
+    "Actually, I just felt like doing this, and I didn't want to postpone it. I thought, what if I keep postponing it and later lose the excitement or just don't feel like doing it? So, I decided to just go with it instead of overthinking. 😅",
+
     "Things do matter to me, and they hurt me more than I'd like them to, but that's just how I am. I guess I've chosen to be this way, even though I know it's not always easy.",
 
     "I'm not really trying to change this part of me. I'll just try to hold on to this version of myself for as long as I can. Maybe that's just one of the things that makes me who I am. ❤️",
