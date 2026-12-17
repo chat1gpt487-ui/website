@@ -271,7 +271,10 @@ export default function PencilPortrait({ src, maskSrc, name = '', textAt = 0.9, 
         {status === 'loading' && <p className="hand pmsg">Sharpening the pencil wait…😅</p>}
       </div>
 
-      <p className={`pcaption ${showText ? 'on' : ''}`} aria-live="polite">{name}</p>
+      {/* <p className={`pcaption ${showText ? 'on' : ''}`} aria-live="polite">{name}</p> */}
+       <p style={{ opacity: 1, textAlign: 'center', color: 'red', margin: 0 }}>
+  [{showText ? 'SHOWN' : 'HIDDEN'}] {name || 'NO NAME RECEIVED'}
+</p>
 
       <div className="pbtns">
         <span className="plabel">Speed</span>
