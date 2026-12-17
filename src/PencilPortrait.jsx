@@ -172,7 +172,7 @@ function buildStrokes(A) {
 }
 
 /* ---------- the React component ---------- */
-export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Want to watch it being drawn?', startLabel = 'Start drawing ✏️' }) {
+export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Curious??', startLabel = 'Take a look!' }) {
   const cvRef = useRef(null)
   const penRef = useRef(null)
   const run = useRef(0)
