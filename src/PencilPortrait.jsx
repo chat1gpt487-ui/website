@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const S = 2 // canvas is drawn at 2x for crisp lines
 const SECONDS = { slow: 120, medium: 50, fast: 16 } // how long each speed takes
-const DEFAULT_SPEED = 'medium' // 'slow' | 'medium' | 'fast'
+const DEFAULT_SPEED = 'fast' // 'slow' | 'medium' | 'fast'
 
 const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src })
 
@@ -172,15 +172,17 @@ function buildStrokes(A) {
 }
 
 /* ---------- the React component ---------- */
-export default function PencilPortrait({ src, maskSrc, name = '' }) {
+export default function PencilPortrait({ src, maskSrc, name = '', ask = 'Want to watch it being drawn?', startLabel = 'Start drawing ✏️' }) {
   const cvRef = useRef(null)
   const penRef = useRef(null)
   const run = useRef(0)
   const skipRef = useRef(false)
   const speedRef = useRef(DEFAULT_SPEED)
   const cache = useRef(null) // the computed strokes, reused when replaying
+  const imgs = useRef(null)  // the preloaded photo + mask
+  const [ready, setReady] = useState(false)
   const [speed, setSpeed] = useState(DEFAULT_SPEED)
-  const [status, setStatus] = useState('loading') // loading | drawing | done
+  const [status, setStatus] = useState('idle') // idle (waiting for a tap) | loading | drawing | done
 
   const play = async () => {
     const token = ++run.current
@@ -188,8 +190,8 @@ export default function PencilPortrait({ src, maskSrc, name = '' }) {
     setStatus('loading')
     if (penRef.current) penRef.current.style.opacity = 0
     if (!cache.current) {
-      const [img, mimg] = await Promise.all([load(src), load(maskSrc)])
-      await new Promise((r) => setTimeout(r, 900)) // let the page-turn finish and show "Sharpening the pencil…"
+      const [img, mimg] = imgs.current || await Promise.all([load(src), load(maskSrc)])
+      await new Promise((r) => setTimeout(r, 150)) // let "Sharpening the pencil…" appear first
       if (token !== run.current) return
       const A = prepare(img, mimg)
       cache.current = { A, strokes: buildStrokes(A) }
@@ -227,9 +229,17 @@ export default function PencilPortrait({ src, maskSrc, name = '' }) {
     requestAnimationFrame(frame)
   }
 
+  // Only preload the images (so the frame has the right size). Drawing starts when she taps Start.
   useEffect(() => {
-    play()
-    return () => { run.current++ } // stop drawing if the page is left
+    let alive = true
+    Promise.all([load(src), load(maskSrc)]).then(([img, mimg]) => {
+      if (!alive) return
+      imgs.current = [img, mimg]
+      const cv = cvRef.current
+      if (cv) { cv.width = img.width * S; cv.height = img.height * S }
+      setReady(true)
+    })
+    return () => { alive = false; run.current++ } // stop drawing if the page is left
     // eslint-disable-next-line
   }, [])
 
@@ -243,6 +253,12 @@ export default function PencilPortrait({ src, maskSrc, name = '' }) {
           <rect x="1" y="12" width="3" height="58" fill="#d99f00" />
           <rect x="3" y="0" width="6" height="12" rx="2" fill="#999" />
         </svg>
+        {status === 'idle' && (
+          <div className="pask">
+            <p className="hand">{ask}</p>
+            <button className="btn" disabled={!ready} onClick={play}>{startLabel}</button>
+          </div>
+        )}
         {status === 'loading' && <p className="hand pmsg">Sharpening the pencil…</p>}
       </div>
 
@@ -252,13 +268,13 @@ export default function PencilPortrait({ src, maskSrc, name = '' }) {
 
       <div className="pbtns">
         <span className="plabel">Speed</span>
-        {['slow', 'medium', 'fast'].map((s) => (
+        {['medium', 'fast'].map((s) => (
           <button key={s} className={`btn ghost small${speed === s ? ' on' : ''}`}
-            onClick={() => { speedRef.current = s; setSpeed(s); play() }}>
+            onClick={() => { speedRef.current = s; setSpeed(s); if (status !== 'idle') play() }}>
             {s[0].toUpperCase() + s.slice(1)}
           </button>
         ))}
-        <button className="btn ghost small" onClick={play}>Replay ↻</button>
+        {status !== 'idle' && <button className="btn ghost small" onClick={play}>Replay ↻</button>}
         {status === 'drawing' && <button className="btn ghost small" onClick={() => { skipRef.current = true }}>Show it now</button>}
       </div>
     </div>
