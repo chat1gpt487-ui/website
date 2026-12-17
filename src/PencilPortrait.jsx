@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from 'react'
    ===================================================================== */
 
 const S = 2 // canvas is drawn at 2x for crisp lines
+const SECONDS = { slow: 120, medium: 50, fast: 16 } // how long each speed takes
+const DEFAULT_SPEED = 'medium' // 'slow' | 'medium' | 'fast'
 
 const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src })
 
@@ -170,25 +172,30 @@ function buildStrokes(A) {
 }
 
 /* ---------- the React component ---------- */
-export default function PencilPortrait({ src, maskSrc, seconds = 30, name = '' }) {
+export default function PencilPortrait({ src, maskSrc, name = '' }) {
   const cvRef = useRef(null)
   const penRef = useRef(null)
   const run = useRef(0)
   const skipRef = useRef(false)
+  const speedRef = useRef(DEFAULT_SPEED)
+  const cache = useRef(null) // the computed strokes, reused when replaying
+  const [speed, setSpeed] = useState(DEFAULT_SPEED)
   const [status, setStatus] = useState('loading') // loading | drawing | done
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const play = async () => {
     const token = ++run.current
-    skipRef.current = reduced
+    skipRef.current = false // always draw it stroke by stroke, even if the device says 'reduce animations'
     setStatus('loading')
     if (penRef.current) penRef.current.style.opacity = 0
-    const [img, mimg] = await Promise.all([load(src), load(maskSrc)])
-    await new Promise((r) => setTimeout(r, 900)) // let the page-turn finish and show "Sharpening the pencil…"
+    if (!cache.current) {
+      const [img, mimg] = await Promise.all([load(src), load(maskSrc)])
+      await new Promise((r) => setTimeout(r, 900)) // let the page-turn finish and show "Sharpening the pencil…"
+      if (token !== run.current) return
+      const A = prepare(img, mimg)
+      cache.current = { A, strokes: buildStrokes(A) }
+    }
     if (token !== run.current) return
-    const A = prepare(img, mimg)
-    const strokes = buildStrokes(A)
-    if (token !== run.current) return
+    const { A, strokes } = cache.current
     const cv = cvRef.current, pen = penRef.current
     if (!cv) return
     const { W, H } = A, ctx = cv.getContext('2d')
@@ -196,13 +203,14 @@ export default function PencilPortrait({ src, maskSrc, seconds = 30, name = '' }
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'
     const OH = 4; let total = 0
     for (const q of strokes) { const p = q.pts; let l = OH; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); total += l }
-    const perFrame = total / (seconds * 60)
+    const duration = SECONDS[speedRef.current] * 1000 // ms for the whole drawing
     setStatus('drawing')
     const k = () => cv.clientWidth / W
-    let si = 0, pi = 1, budget = 0
-    function frame() {
+    let si = 0, pi = 1, budget = 0, last = performance.now()
+    function frame(now) {
       if (token !== run.current) return
-      budget += skipRef.current ? Infinity : perFrame
+      const dt = Math.min(100, Math.max(0, now - last)); last = now // time-based, so speed is right on any screen
+      budget += skipRef.current ? Infinity : total * dt / duration
       while (budget > 0 && si < strokes.length) {
         const sk = strokes[si], p = sk.pts; if (pi === 1) budget -= OH
         ctx.strokeStyle = `rgba(38,38,46,${sk.a})`; ctx.lineWidth = sk.w
@@ -243,8 +251,15 @@ export default function PencilPortrait({ src, maskSrc, seconds = 30, name = '' }
       </div>
 
       <div className="pbtns">
+        <span className="plabel">Speed</span>
+        {['slow', 'medium', 'fast'].map((s) => (
+          <button key={s} className={`btn ghost small${speed === s ? ' on' : ''}`}
+            onClick={() => { speedRef.current = s; setSpeed(s); play() }}>
+            {s[0].toUpperCase() + s.slice(1)}
+          </button>
+        ))}
+        <button className="btn ghost small" onClick={play}>Replay ↻</button>
         {status === 'drawing' && <button className="btn ghost small" onClick={() => { skipRef.current = true }}>Show it now</button>}
-        {status === 'done' && <button className="btn ghost small" onClick={play}>Watch again ↻</button>}
       </div>
     </div>
   )
