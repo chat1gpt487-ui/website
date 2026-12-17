@@ -70,7 +70,7 @@ function Envelope({ stage, onOpen }) {
         <div className="env-paper"><span className="hand">{intro.peek ?? 'Sir ji,'}</span><i /><i /><i /></div>
         <div className="env-front" />
         <div className="env-flap" />
-        <div className="seal"><span>{intro.seal ?? 'S'}</span></div>
+        <div className="seal"><span>{intro.seal ?? ''}</span></div>
       </div>
       <button className="btn" onClick={onOpen} disabled={stage !== 'closed'}>{intro.button}</button>
     </section>
