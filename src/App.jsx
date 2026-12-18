@@ -204,7 +204,9 @@ export default function App() {
               <>
                 <section className="scrapbook">
                   <h2 className="hand greeting">{drawingsPage.title}</h2>
-                  <p>{drawingsPage.text}</p>
+                  {drawingsPage.paragraphs.map((p, i) => (
+  <p key={i}>{p}</p>
+))}
                   <div className="photos">
                     {drawings.map((d, i) => <Photo key={d.file} d={d} i={i} onOpen={setZoom} />)}
                   </div>
