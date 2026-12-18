@@ -67,8 +67,19 @@ export const drawings = [
 
 export const portraitPage = {
   paragraphs: [
+    "You know, most of my drawings have no faces. 😅",
+
+    "Sometimes, they begin with a random thought, an imagination, a feeling, or maybe something I've been wishing for. I don't always have a particular reason for drawing something. Sometimes I just see a picture somewhere, feel like trying it myself, and end up drawing it.",
+
+    "Most of my drawings have meanings that only I know. Some are drawn for someone else, either because they asked me to or because I wanted to give them something. And once I decide that a drawing is for someone, I don't really consider it mine anymore. It's theirs. 😊",
+
+    "I guess that's how my little world of drawings works. Some come from my thoughts, some from my feelings, and some are simply random attempts at trying something new.",
+
+    "And well… this time, I thought I'd try something a little different. 😅❤️",
+
     "Remember I said I couldn't draw you? Well 😅",
-    "So, here's a little something I made for you.❤️",
+
+    "So, here's a little something I made for you. ❤️"
   ],
 
    // Shown as normal text (not as the name/title label)
