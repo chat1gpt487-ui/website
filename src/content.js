@@ -33,15 +33,17 @@ export const pages = [
 
 export const drawingsPage = {
   title: 'And these drawings…',
-  text: "You know, most of my drawings have no faces. 😅",
+  paragraphs: [
+    "You know, most of my drawings have no faces. 😅",
 
     "Sometimes, they begin with a random thought, an imagination, a feeling, or maybe something I've been wishing for. I don't always have a particular reason for drawing something. Sometimes I just see a picture somewhere, feel like trying it myself, and end up drawing it.",
 
     "Most of my drawings have meanings that only I know. Some are drawn for someone else, either because they asked me to or because I wanted to give them something. And once I decide that a drawing is for someone, I don't really consider it mine anymore. It's theirs. 😊",
 
     "I guess that's how my little world of drawings works. Some come from my thoughts, some from my feelings, and some are simply random attempts at trying something new.",
-  
+
     "I was hoping to give them to you in person, but well… if I get a chance next time, I'll give them to you. For now, here's the digital version. After all, they're not mine to keep. 😊❤️",
+  ],
 }
 
 
